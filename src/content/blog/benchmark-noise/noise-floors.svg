@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="On Flickr30k, the smallest trustworthy gap is larger than a typical published improvement">
+<style>
+  .ink{fill:#1f2328}.quiet{fill:#59636e}.axis{stroke:#9198a1}.grid{stroke:#d1d9e0}.bar{fill:#2f6fd6}.bar2{fill:#8fb4ec}.band{fill:#f2a33a;opacity:.18}.bandline{stroke:#d4881a}
+  @media (prefers-color-scheme: dark){.ink{fill:#e6edf3}.quiet{fill:#9198a1}.axis{stroke:#656c76}.grid{stroke:#30363d}.bar{fill:#5b9cf6}.bar2{fill:#36598c}.band{fill:#f2a33a;opacity:.16}.bandline{stroke:#e3a04a}}
+  text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif}
+</style>
+<text class="ink" x="20" y="30" font-size="16" font-weight="600">On Flickr30k, the noise floor is bigger than a typical claimed gain</text>
+<text class="quiet" x="20" y="50" font-size="12">Smallest gap between two different models you can trust (R@1 points, 80% power)</text>
+<rect class="band" x="417.5" y="70" width="67.5" height="200"/>
+<line class="bandline" x1="417.5" x2="417.5" y1="70" y2="270" stroke-dasharray="3 3"/><line class="bandline" x1="485.0" x2="485.0" y1="70" y2="270" stroke-dasharray="3 3"/>
+<text class="quiet" x="451.2" y="290" font-size="12" text-anchor="middle">typical published gain</text>
+<text class="quiet" x="451.2" y="306" font-size="12" text-anchor="middle">(about 1.2-1.7 points)</text>
+<text class="ink" x="20" y="95" font-size="13" font-weight="600">Flickr30k</text>
+<text class="quiet" x="20" y="111" font-size="12">off-the-shelf models</text>
+<rect class="bar2" x="230" y="84" width="346.5" height="26" rx="3"/>
+<text class="ink" x="584.5" y="102" font-size="13" font-weight="600">2.3</text>
+<text class="ink" x="20" y="141" font-size="13" font-weight="600">Flickr30k</text>
+<text class="quiet" x="20" y="157" font-size="12">fine-tuned models</text>
+<rect class="bar" x="230" y="130" width="267.0" height="26" rx="3"/>
+<text class="ink" x="505.0" y="148" font-size="13" font-weight="600">1.8</text>
+<text class="ink" x="20" y="187" font-size="13" font-weight="600">COCO</text>
+<text class="quiet" x="20" y="203" font-size="12">off-the-shelf models</text>
+<rect class="bar2" x="230" y="176" width="160.5" height="26" rx="3"/>
+<text class="ink" x="398.5" y="194" font-size="13" font-weight="600">1.1</text>
+<text class="ink" x="20" y="233" font-size="13" font-weight="600">COCO</text>
+<text class="quiet" x="20" y="249" font-size="12">fine-tuned models</text>
+<rect class="bar" x="230" y="222" width="142.5" height="26" rx="3"/>
+<text class="ink" x="380.5" y="240" font-size="13" font-weight="600">0.95</text>
+<line class="axis" x1="230" x2="230" y1="70" y2="270"/>
+</svg>
