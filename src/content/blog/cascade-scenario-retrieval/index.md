@@ -5,8 +5,8 @@ description: "Five submissions to the CASCADE causal scenario retrieval challeng
 tags: [machine-learning, vision-language-models, autonomous-driving, retrieval, evaluation]
 ---
 
-My final submission to the CASCADE causal scenario retrieval challenge scored 0.434 R-Precision and placed second on
-the leaderboard, 0.011 behind first. My first submission scored 0.243, below the organizers' own baseline. I had five
+My final submission to the CASCADE causal scenario retrieval challenge scored 0.434 R-Precision and placed second of
+14 teams, 0.011 behind first. My first submission scored 0.243, below the organizers' own baseline. I had five
 submissions and used all of them. This is a write-up of what I built along the way, why I made the choices I did, and a
 few things I decided not to do.
 
@@ -18,7 +18,7 @@ The challenge (run by NVIDIA for the NeurIPS 2026 World Models in Physical AI wo
 20 seconds each, and English descriptions of driving scenarios. For each description you rank the clips. The
 descriptions are compositional. Here's one I wrote in the dataset's style:
 
-> A signaling bus turns left while an adult pedestrian walks.
+> A signaling bus turns left while an adult pedestrian crosses the road.
 
 A clip only counts if all of it is there: a bus, turning left, with its signal on, and a pedestrian walking at the same
 time. The hidden test set has 600+ clips and about 2,000 queries. Everything has to run inside a container you hand
@@ -52,7 +52,7 @@ or doesn't. The queries are templated, so a parser made of regular expressions w
 for this step because I wanted it deterministic, fast and testable line by line. For the example above it produces:
 
 ```
-text   A signaling bus turns left while an adult pedestrian walks.
+text   A signaling bus turns left while an adult pedestrian crosses the road.
 tree   while( agent|action=turn_left|type=bus ,  agent|action=walk|type=ped_adult )
 props  agent|prop=signal|type=bus
 ```
@@ -252,3 +252,9 @@ couldn't upload or submit anything without my explicit OK for that exact package
 It was most useful for the dull discipline that's easy for a person to skip: writing the pass rule into each script
 before running it, recording the failed and broken runs next to the good ones, and checking the container against the
 research code. It didn't save me from the scenario mistake, though. We both missed that for ten days.
+
+## What came next
+
+The scenario mistake bothered me enough to follow it up. I measured how much the same problem distorts the standard
+image and video search benchmarks, wrote it up as a short paper, and packaged the checks into a small open-source tool,
+[retriewell](https://github.com/Mister-Raggs/retriewell) (`pip install retriewell`). [That's the next post](/blog/benchmark-noise/).

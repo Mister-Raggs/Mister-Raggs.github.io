@@ -6,9 +6,9 @@ repoURL: "https://github.com/Mister-Raggs/cascade-scenario-retrieval"
 tags: ["Python", "PyTorch", "LoRA", "Docker"]
 ---
 
-The CASCADE challenge, run by NVIDIA for the NeurIPS 2026 World Models in Physical AI workshop, gives you dashcam clips and descriptions like *"A signaling bus turns left while an adult pedestrian walks."* For each description you rank the clips, and a clip only counts if every part of it is there. Everything runs inside a container you hand over, offline, on one A100 80 GB, within six hours.
+The CASCADE challenge, run by NVIDIA for the NeurIPS 2026 World Models in Physical AI workshop, gives you dashcam clips and descriptions like *"A signaling bus turns left while an adult pedestrian crosses the road."* For each description you rank the clips, and a clip only counts if every part of it is there. Everything runs inside a container you hand over, offline, on one A100 80 GB, within six hours.
 
-My final entry scored **0.434 R-Precision**, up from **0.243** on my first, which was below the organizers' baseline of 0.264.
+My final entry scored **0.434 R-Precision** and placed second of 14 teams, up from **0.243** on my first, which was below the organizers' baseline of 0.264.
 
 ## What I built
 
