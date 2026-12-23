@@ -222,6 +222,21 @@ const work = await Promise.all(
           </ul>
         </section>
 
+        <!-- Latest Posts -->
+        <section class="animate space-y-6">
+          <div class="flex items-center justify-between">
+            <h5 class="section-label">Latest Posts</h5>
+            <Link href="/blog">See all</Link>
+          </div>
+          <ul class="flex flex-col gap-4">
+            {blog.map(post => (
+              <li>
+                <ArrowCard entry={post} />
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <!-- Education -->
         <section class="animate space-y-6">
           <h5 class="section-label">Education</h5>
@@ -237,21 +252,6 @@ const work = await Promise.all(
                   <span class="text-xs font-mono opacity-30 whitespace-nowrap shrink-0">{dates}</span>
                 </div>
                 <div class="mt-1 text-sm opacity-50 italic">{degree}</div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <!-- Latest Posts -->
-        <section class="animate space-y-6">
-          <div class="flex items-center justify-between">
-            <h5 class="section-label">Latest Posts</h5>
-            <Link href="/blog">See all</Link>
-          </div>
-          <ul class="flex flex-col gap-4">
-            {blog.map(post => (
-              <li>
-                <ArrowCard entry={post} />
               </li>
             ))}
           </ul>
