@@ -118,27 +118,6 @@ const work = await Promise.all(
           </article>
         </section>
 
-        <!-- Papers -->
-        <section class="animate space-y-6">
-          <div class="flex items-center justify-between">
-            <h5 class="section-label">Papers</h5>
-            <Link href="/papers">See all</Link>
-          </div>
-          <ul class="flex flex-col divide-y divide-black/8 dark:divide-white/8">
-            {PAPERS.map((p, i) => (
-              <li class="py-4">
-                <div class="flex items-baseline justify-between gap-4">
-                  <div class="flex items-baseline gap-3 min-w-0">
-                    <span class="font-mono text-sm opacity-20 shrink-0">{String(i + 1).padStart(2, "0")}</span>
-                    <a href={p.href} target="_blank" rel="noopener noreferrer" class="font-bold text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white">{p.title}</a>
-                  </div>
-                  <span class="text-xs font-mono opacity-30 whitespace-nowrap shrink-0">{p.venue}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <!-- Work Experience -->
         <section class="animate space-y-6">
           <div class="flex items-center justify-between">
@@ -168,26 +147,6 @@ const work = await Promise.all(
                 <article class="mt-2 text-sm">
                   <entry.Content />
                 </article>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <!-- Education -->
-        <section class="animate space-y-6">
-          <h5 class="section-label">Education</h5>
-          <ul class="flex flex-col divide-y divide-black/8 dark:divide-white/8">
-            {[
-              ["University of California, San Diego", "Master of Science in Data Science", "Sep 2024 - Mar 2026"],
-              ["Indraprastha Institute of Information Technology, Delhi", "Post Graduate Diploma in Data Science & AI", "Sep 2022 - Sep 2023"],
-              ["University of Delhi", "Bachelor of Management Studies", "Jul 2018 - Jun 2021"],
-            ].map(([school, degree, dates]) => (
-              <li class="py-4">
-                <div class="flex items-baseline justify-between gap-4">
-                  <span class="font-bold text-black/80 dark:text-white/80 min-w-0">{school}</span>
-                  <span class="text-xs font-mono opacity-30 whitespace-nowrap shrink-0">{dates}</span>
-                </div>
-                <div class="mt-1 text-sm opacity-50 italic">{degree}</div>
               </li>
             ))}
           </ul>
@@ -237,6 +196,47 @@ const work = await Promise.all(
                     {project.data.description}
                   </p>
                 </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Papers -->
+        <section class="animate space-y-6">
+          <div class="flex items-center justify-between">
+            <h5 class="section-label">Papers</h5>
+            <Link href="/papers">See all</Link>
+          </div>
+          <ul class="flex flex-col divide-y divide-black/8 dark:divide-white/8">
+            {PAPERS.map((p, i) => (
+              <li class="py-4">
+                <div class="flex items-baseline justify-between gap-4">
+                  <div class="flex items-baseline gap-3 min-w-0">
+                    <span class="font-mono text-sm opacity-20 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" class="font-bold text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white">{p.title}</a>
+                  </div>
+                  <span class="text-xs font-mono opacity-30 whitespace-nowrap shrink-0">{p.venue}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <!-- Education -->
+        <section class="animate space-y-6">
+          <h5 class="section-label">Education</h5>
+          <ul class="flex flex-col divide-y divide-black/8 dark:divide-white/8">
+            {[
+              ["University of California, San Diego", "Master of Science in Data Science", "Sep 2024 - Mar 2026"],
+              ["Indraprastha Institute of Information Technology, Delhi", "Post Graduate Diploma in Data Science & AI", "Sep 2022 - Sep 2023"],
+              ["University of Delhi", "Bachelor of Management Studies", "Jul 2018 - Jun 2021"],
+            ].map(([school, degree, dates]) => (
+              <li class="py-4">
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="font-bold text-black/80 dark:text-white/80 min-w-0">{school}</span>
+                  <span class="text-xs font-mono opacity-30 whitespace-nowrap shrink-0">{dates}</span>
+                </div>
+                <div class="mt-1 text-sm opacity-50 italic">{degree}</div>
               </li>
             ))}
           </ul>
