@@ -28,6 +28,16 @@ export const PROJECTS: Metadata = {
   DESCRIPTION: "A collection of my projects, with links to repositories.",
 };
 
+export const PAPERS_PAGE: Metadata = {
+  TITLE: "Papers",
+  DESCRIPTION: "Papers and preprints by Raghav Kachroo, on evaluation and video generation.",
+};
+
+export const ABOUT: Metadata = {
+  TITLE: "About",
+  DESCRIPTION: "About Raghav Kachroo: background, current work, education and contact.",
+};
+
 export const SOCIALS: Socials = [
   {
     NAME: "github",

@@ -5,6 +5,7 @@ import ArrowCard from "@components/ArrowCard.astro";
 import Link from "@components/Link.astro";
 import { dateRange } from "@lib/utils";
 import { SITE, HOME, SOCIALS, SKILLS } from "@consts";
+import { PAPERS } from "../data/papers";
 
 const blog = (await getCollection("blog"))
   .filter(post => !post.data.draft)
@@ -111,7 +112,31 @@ const work = await Promise.all(
             <p class="animate">
               Cosmos is a big part of why I got into world models. If a model can mirror how the world actually behaves, you can build some really cool stuff on top of it. That only works if these models are fast and cheap enough to run, which is the part I like working on.
             </p>
+            <p class="animate">
+              Lately I've also been writing about evaluation. Both of my recent papers check whether a reported improvement actually holds up, and one of them turned into a small tool, <a href="https://github.com/Mister-Raggs/retriewell">retriewell</a>.
+            </p>
           </article>
+        </section>
+
+        <!-- Papers -->
+        <section class="animate space-y-6">
+          <div class="flex items-center justify-between">
+            <h5 class="section-label">Papers</h5>
+            <Link href="/papers">See all</Link>
+          </div>
+          <ul class="flex flex-col divide-y divide-black/8 dark:divide-white/8">
+            {PAPERS.map((p, i) => (
+              <li class="py-4">
+                <div class="flex items-baseline justify-between gap-4">
+                  <div class="flex items-baseline gap-3 min-w-0">
+                    <span class="font-mono text-sm opacity-20 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+                    <a href={p.href} target="_blank" rel="noopener noreferrer" class="font-bold text-black/80 dark:text-white/80 hover:text-black dark:hover:text-white">{p.title}</a>
+                  </div>
+                  <span class="text-xs font-mono opacity-30 whitespace-nowrap shrink-0">{p.venue}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <!-- Work Experience -->

@@ -1,0 +1,36 @@
+---
+import PageLayout from "@layouts/PageLayout.astro";
+import Container from "@components/Container.astro";
+import { PAPERS_PAGE } from "@consts";
+import { PAPERS, ME } from "../data/papers";
+const ext = (href: string) => href.startsWith("http");
+---
+
+<PageLayout title={PAPERS_PAGE.TITLE} description={PAPERS_PAGE.DESCRIPTION}>
+  <Container>
+    <div class="space-y-10">
+      <div class="animate font-semibold text-black dark:text-white">Papers</div>
+      <ul class="flex flex-col space-y-8">
+        {PAPERS.map((p) => (
+          <li class="animate space-y-1.5">
+            <a href={p.href} target="_blank" rel="noopener noreferrer"
+               class="font-semibold text-black dark:text-white hover:underline underline-offset-2">{p.title}</a>
+            <div class="text-sm opacity-75">
+              {p.authors.map((a, i) => (
+                <>{i > 0 && ", "}{a === ME ? <span class="font-semibold text-black dark:text-white">{a}</span> : a}</>
+              ))}
+            </div>
+            <div class="text-sm opacity-75">{p.venue} · {p.date}</div>
+            <p class="text-sm leading-relaxed">{p.summary}</p>
+            <div class="text-xs font-mono flex flex-wrap gap-x-3">
+              {p.links.map((l) => (
+                <a href={l.href} target={ext(l.href) ? "_blank" : undefined} rel={ext(l.href) ? "noopener noreferrer" : undefined}
+                   class="opacity-50 hover:opacity-100 transition-opacity">{l.label} ↗</a>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </Container>
+</PageLayout>
