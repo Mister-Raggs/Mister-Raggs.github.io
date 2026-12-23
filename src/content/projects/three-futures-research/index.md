@@ -2,6 +2,7 @@
 title: "One Scene, Three Futures"
 description: "Branching video generation on one B200 — three five-second futures from a single frame in 7.37 s, a choose-and-continue loop, and a measured line between generating fast and generating what was asked."
 date: "Sep 27 2026"
+draft: true
 tags: ["Python", "PyTorch", "Diffusers", "Observability"]
 ---
 
